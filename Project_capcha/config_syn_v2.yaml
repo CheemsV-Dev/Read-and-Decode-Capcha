@@ -1,0 +1,43 @@
+# Cấu hình train CNN-v2 trên bộ dữ liệu synthetic (dataset 2).
+# Dùng relative path để chạy được cả local lẫn Colab.
+# Cùng ngân sách 200 epoch như CRNN để so sánh công bằng.
+
+data:
+  raw_dir: "data/synthetic"
+  train_dir: "data/synthetic/train"
+  val_dir: "data/synthetic/test"
+  test_dir: "data/synthetic/test"
+
+preprocessing:
+  image_width: 160
+  image_height: 60
+  grayscale: true
+  binarize_method: threshold
+  binarize_threshold: 200
+  invert: false
+  augmentation: true
+  remove_line: false
+  line_min_length: 40
+
+model:
+  arch: v2
+  dropout: 0.5
+  alphabet: "abcdefghijklmnopqrstuvwxyz"
+  label_len: 5
+
+training:
+  optimizer: adamw
+  batch_size: 32
+  epochs: 200
+  lr: 0.001
+  weight_decay: 0.0001
+  val_split: 0.1
+  seed: 42
+  overfit: false
+
+checkpoint:
+  save_dir: "models_synthetic_v2"
+  best_model_name: "best_model.pt"
+
+predict:
+  confidence_threshold: 0.6
